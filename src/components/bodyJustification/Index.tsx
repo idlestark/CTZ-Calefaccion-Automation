@@ -32,58 +32,72 @@ export default function Justifications() {
   const options = useMemo(() => [...new Set([currentMonthKey(), month, ...months])].sort().reverse(), [months, month]);
 
   return (
-    <div className="just-page">
-      <div className="d-flex justify-content-between align-items-end mt-5">
-        <div className="ctz-heading-orange mb-0">{monthLabel(month)}</div>
-        <select className="form-select" style={{ width: 220 }} value={month} onChange={(e) => setMonth(e.target.value)} aria-label="Mes">
-          {options.map((m) => (
-            <option key={m} value={m}>
-              {monthLabel(m)}
-            </option>
-          ))}
-        </select>
-      </div>
+      <div className="just-page">
+        <h1 className="ctz-title">Justificaciones</h1>
+        <div className="d-flex justify-content-between align-items-end mt-3 gap-5">
+          <div className="ctz-heading-orange mb-0">{monthLabel(month)}</div>
+          <select className="form-select" style={{width: 180}} value={month} onChange={(e) => setMonth(e.target.value)}
+                  aria-label="Mes">
+            {options.map((m) => (
+                <option key={m} value={m}>
+                  {monthLabel(m)}
+                </option>
+            ))}
+          </select>
+        </div>
 
-      {error && <p className="ctz-error mt-3">{error}</p>}
-      <div className="d-flex flex-column gap-3 mt-3 just-list">
-        {list.length === 0 && !error && <p className="ctz-muted text-center my-5">No hay justificaciones en este mes.</p>}
-        {list.map((j) => (
-          <button key={j.id} className="ctz-row" onClick={() => setDetail(j)}>
+        {error && <p className="ctz-error mt-3">{error}</p>}
+        <div className="d-flex flex-column gap-3 mt-3 just-list">
+          {list.length === 0 && !error &&
+              <p className="ctz-muted text-center my-5">No hay justificaciones en este mes.</p>}
+          {list.map((j) => (
+              <button key={j.id} className="ctz-row" onClick={() => setDetail(j)}>
             <span>
               {pad2id(j.employee_id)} | {j.employee_name}
             </span>
-            <strong>
-              {j.reason_name} ({rangeText(j)})
-            </strong>
+                <strong>
+                  {j.reason_name} ({rangeText(j)})
+                </strong>
+              </button>
+          ))}
+        </div>
+
+        <div className="just-new">
+          <button className="btn button-orange px-4 py-2 fs-5" style={{height: "auto"}}
+                  onClick={() => setShowNew(true)}>
+            Nueva justificación
           </button>
-        ))}
-      </div>
+        </div>
 
-      <div className="just-new">
-        <button className="btn button-orange px-4 py-2 fs-5" style={{ height: "auto" }} onClick={() => setShowNew(true)}>
-          Nueva justificación
-        </button>
+        {showNew && (
+            <NewDialog
+                onClose={() => setShowNew(false)}
+                onSaved={(startMonth) => {
+                  setShowNew(false);
+                  if (startMonth !== month) setMonth(startMonth);
+                  else load();
+                }}
+            />
+        )}
+        {detail && <DetailDialog j={detail} onClose={() => setDetail(null)} onDeleted={() => {
+          setDetail(null);
+          load();
+        }}/>}
       </div>
-
-      {showNew && (
-        <NewDialog
-          onClose={() => setShowNew(false)}
-          onSaved={(startMonth) => {
-            setShowNew(false);
-            if (startMonth !== month) setMonth(startMonth);
-            else load();
-          }}
-        />
-      )}
-      {detail && <DetailDialog j={detail} onClose={() => setDetail(null)} onDeleted={() => { setDetail(null); load(); }} />}
-    </div>
   );
 }
 
-function NewDialog({ onClose, onSaved }: { onClose: () => void; onSaved: (month: string) => void }) {
+function NewDialog({onClose, onSaved}: { onClose: () => void; onSaved: (month: string) => void }) {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [reasons, setReasons] = useState<Reason[]>([]);
-  const [f, setF] = useState({ employee_id: "", reason_id: "", start_date: "", end_date: "", hours: "", description: "" });
+  const [f, setF] = useState({
+    employee_id: "",
+    reason_id: "",
+    start_date: "",
+    end_date: "",
+    hours: "",
+    description: ""
+  });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 

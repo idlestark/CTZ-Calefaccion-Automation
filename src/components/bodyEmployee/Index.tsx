@@ -35,75 +35,78 @@ function Index() {
   const msg = (e: unknown) => (e instanceof Error ? e.message : "Error inesperado.");
 
   return (
-    <>
-      <NavSearch value={query} onChange={setQuery} onAdd={() => setShowForm(true)} />
-      {error && <p className="ctz-error">{error}</p>}
-      {!error && employees.length === 0 && <p className="ctz-muted mt-4 text-center">Todavía no hay empleados cargados.</p>}
-      <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 mb-5 g-4">
-        {filtered.map((employee) => (
-          <CardEmployee
-            key={employee.id}
-            employee={employee}
-            onDelete={setToDelete}
-            onSave={async (u) => {
-              try {
-                await call("employee:update", u);
-                await load();
-                return null;
-              } catch (e) {
-                return msg(e);
-              }
-            }}
-          />
-        ))}
-      </div>
+      <>
+        <h1 className="ctz-title">Empleados</h1>
+        <NavSearch value={query} onChange={setQuery} onAdd={() => setShowForm(true)}/>
+        {error && <p className="ctz-error">{error}</p>}
+        {!error && employees.length === 0 &&
+            <p className="ctz-muted mt-4 text-center">Todavía no hay empleados cargados.</p>}
+        <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 mb-5 g-4">
+          {filtered.map((employee) => (
+              <CardEmployee
+                  key={employee.id}
+                  employee={employee}
+                  onDelete={setToDelete}
+                  onSave={async (u) => {
+                    try {
+                      await call("employee:update", u);
+                      await load();
+                      return null;
+                    } catch (e) {
+                      return msg(e);
+                    }
+                  }}
+              />
+          ))}
+        </div>
 
-      {showForm && (
-        <Dialog width={440} onClose={() => setShowForm(false)}>
-          <IndexForm
-            onClose={() => setShowForm(false)}
-            onCreate={async (d) => {
-              try {
-                await call("employee:create", d);
-                await load();
-                setShowForm(false);
-                return null;
-              } catch (e) {
-                return msg(e);
-              }
-            }}
-          />
-        </Dialog>
-      )}
+        {showForm && (
+            <Dialog width={440} onClose={() => setShowForm(false)}>
+              <IndexForm
+                  onClose={() => setShowForm(false)}
+                  onCreate={async (d) => {
+                    try {
+                      await call("employee:create", d);
+                      await load();
+                      setShowForm(false);
+                      return null;
+                    } catch (e) {
+                      return msg(e);
+                    }
+                  }}
+              />
+            </Dialog>
+        )}
 
-      {toDelete && (
-        <Dialog width={460} onClose={() => setToDelete(null)}>
-          <h3>Eliminar empleado</h3>
-          <p>
-            ¿Eliminar a <strong>{toDelete.name}</strong>? También se borran sus justificaciones y registros guardados. Los resúmenes mensuales ya generados no se modifican.
-          </p>
-          <div className="ctz-actions">
-            <button
-              className="btn btn-danger"
-              onClick={async () => {
-                try {
-                  await call("employee:delete", { id: toDelete.id });
-                  await load();
-                } catch (e) {
-                  setError(msg(e));
-                }
-                setToDelete(null);
-              }}
-            >
-              Eliminar
-            </button>
-            <button className="btn btn-soft" onClick={() => setToDelete(null)}>
-              Cancelar
-            </button>
-          </div>
-        </Dialog>
-      )}
-    </>
+        {toDelete && (
+            <Dialog width={460} onClose={() => setToDelete(null)}>
+              <h3>Eliminar empleado</h3>
+              <p>
+                ¿Eliminar a <strong>{toDelete.name}</strong>? También se borran sus justificaciones y registros
+                guardados. Los resúmenes mensuales ya generados no se modifican.
+              </p>
+              <div className="ctz-actions">
+                <button
+                    className="btn btn-danger"
+                    onClick={async () => {
+                      try {
+                        await call("employee:delete", {id: toDelete.id});
+                        await load();
+                      } catch (e) {
+                        setError(msg(e));
+                      }
+                      setToDelete(null);
+                    }}
+                >
+                  Eliminar
+                </button>
+                <button className="btn btn-soft" onClick={() => setToDelete(null)}>
+                  Cancelar
+                </button>
+              </div>
+            </Dialog>
+        )}
+      </>
   );
 }
 
