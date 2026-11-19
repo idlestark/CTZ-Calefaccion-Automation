@@ -49,19 +49,58 @@
     transition: background .15s;
 }
 
-.drop-zone.over { background: rgba(242, 90, 39, .1); }
-.drop-zone h2 { font-weight: 700; font-size: 1.9rem; margin: 0; }
-.drop-zone button {
-
+.drop-zone.over {
+    background: rgba(242, 90, 39, .1);
 }
 
-.cal { border: 4px solid var(--c-card-border); border-radius: 4px; padding: 14px 18px 22px; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 14px; text-align: center; }
-.cal-head { font-size: 1.15rem; padding-bottom: 14px; }
-.cal-day { width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; border: 0; background: transparent; color: var(--c-fg); }
-.cal-day.pick:hover { background: rgba(242, 90, 39, .25); }
-.cal-day.off { color: var(--c-muted); opacity: .5; cursor: default; }
-.cal-day.sel { background: var(--c-orange); color: #fff; }
+.drop-zone h2 {
+    font-weight: 700;
+    font-size: 1.9rem;
+    margin: 0;
+}
+
+.cal { border: 4px solid var(--c-card-border);
+    border-radius: 4px;
+    padding: 14px 18px 22px;
+}
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 14px;
+    text-align: center;
+}
+
+.cal-head {
+    font-size: 1.15rem;
+    padding-bottom: 14px;
+}
+
+.cal-day {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem; border: 0;
+    background: transparent;
+    color: var(--c-fg);
+}
+
+.cal-day.pick:hover {
+    background: rgba(242, 90, 39, .25);
+}
+
+.cal-day.off {
+    color: var(--c-muted);
+    opacity: .5;
+    cursor: default;
+}
+
+.cal-day.sel {
+    background: var(--c-orange); color: #fff;
+}
 
 .wiz-actions {
     display: flex;
@@ -74,9 +113,35 @@
     min-width: 150px;
 }
 
-.alert-list { display: flex; flex-direction: column; gap: 18px; }
+.alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
 
-.time-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--c-input); border: 2px solid var(--c-card-border); border-radius: 20px; padding: 2px 6px 2px 12px; margin: 2px 6px 2px 0; }
-.time-chip button { border: 0; background: transparent; color: var(--c-muted); padding: 0 4px; }
-.time-chip button:hover { color: #ff6b5e; }
-.fix-day { border-top: 1px solid var(--c-card-border); padding: 12px 0; }
+.time-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--c-input);
+    border: 2px solid var(--c-card-border);
+    border-radius: 20px;
+    padding: 2px 6px 2px 12px;
+    margin: 2px 6px 2px 0;
+}
+
+.time-chip button {
+    border: 0;
+    background: transparent;
+    color: var(--c-muted);
+    padding: 0 4px;
+}
+
+.time-chip button:hover {
+    color: #ff6b5e;
+}
+
+.fix-day {
+    border-top: 1px solid var(--c-card-border);
+    padding: 12px 0;
+}

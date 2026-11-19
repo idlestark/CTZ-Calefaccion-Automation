@@ -26,7 +26,14 @@
 
 #nav img {
   width: 200px;
-  margin: 28px 0 60px 15px;
+  margin: 40px auto;
+
+  user-drag: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
 }
 
 .nav-user {
@@ -38,6 +45,17 @@
   width: 100%;
   font-size: 0.95rem;
 }
-.nav-role { color: #6f6f6f; }
-.nav-logout { background: none; border: 0; color: var(--c-fg, #fff); font-size: 1.2rem; padding: 4px 6px; }
-.nav-logout:hover { color: #f25a27; }
+.nav-role {
+  color: #6f6f6f;
+}
+
+.nav-logout {
+  background: none;
+  border: 0; color: var(--c-fg, #fff);
+  font-size: 1.2rem;
+  padding: 4px 6px;
+}
+
+.nav-logout:hover {
+  color: #f25a27;
+}

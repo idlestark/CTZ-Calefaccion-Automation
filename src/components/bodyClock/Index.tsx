@@ -12,7 +12,7 @@ import type { Analysis, ManualMark, ParsedClock, Summary } from "../../types";
 
 type Inputs = { holidays: string[]; manual: ManualMark[]; dismissed: string[]; ignored: string[] };
 
-/** Procesador del reloj: 1 cargar CSV · 2 días no laborales · 3 alertas · 4 último vistazo · 5 vista previa. */
+/** Procesador del reloj: 1 cargar CSV, 2 seleccionar días no laborales, 3 alertas, 4 último vistazo, 5 vista previa del PDF. */
 export default function Clock() {
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [parsed, setParsed] = useState<ParsedClock | null>(null);

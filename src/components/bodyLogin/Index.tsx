@@ -52,7 +52,7 @@ function Index() {
           <h2>Iniciar sesión</h2>
         </div>
 
-        <form className="login-form" onSubmit={handleLogin}>
+        <form className="login-form d-flex flex-column justify-content-center" onSubmit={handleLogin}>
           
           <div className="form-group">
             <div className="input-wrapper">
@@ -98,14 +98,14 @@ function Index() {
             </div>
           </div>
 
-          {/* Mensaje de error condicional */}
           {error && <p style={{ color: '#ff4c4c', fontSize: '13px', textAlign: 'center', marginTop: '-10px', marginBottom: '10px' }}>{error}</p>}
 
           <button type="submit" className="btn-submit" disabled={busy}>{busy ? 'Ingresando…' : 'Ingresar'}</button>
         </form>
 
         <div className="login-footer">
-          <a href="#" onClick={(e) => { e.preventDefault(); setShowConn(true); }}>
+          <a href="#"
+             onClick={(e) => { e.preventDefault(); setShowConn(true); }}>
             Conexión entre computadoras ({mode === 'host' ? 'principal' : 'secundaria'})
           </a>
         </div>
