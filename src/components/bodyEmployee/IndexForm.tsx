@@ -7,7 +7,6 @@ type Props = {
   initial?: { id?: number; name?: string };
 };
 
-/** Alta de empleado. El ID es el número que el reloj le asigna (necesario para cruzar los registros). */
 function IndexForm({ onClose, onCreate, initial }: Props) {
   const [form, setForm] = useState({ id: initial?.id ? String(initial.id) : "", name: initial?.name ?? "", dni: "" });
   const [error, setError] = useState<string | null>(null);

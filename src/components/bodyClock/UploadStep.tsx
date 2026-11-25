@@ -18,7 +18,7 @@ export default function UploadStep({ onParsed }: { onParsed: (p: ParsedClock) =>
   const handle = async (file: File | undefined | null) => {
     if (!file) return;
     if (!/\.csv$/i.test(file.name)) {
-      setError("El archivo tiene que ser un CSV exportado del reloj.");
+      setError("Formato incorrecto de archivo.");
       return;
     }
     setBusy(true);

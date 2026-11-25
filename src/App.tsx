@@ -6,6 +6,7 @@ import MonthHistory from "./components/bodyHistory/MonthHistory";
 import MonthView from "./components/bodyHistory/MonthView";
 import BodyLogin from "./components/bodyLogin/Index";
 import Clock from "./components/bodyClock/Index";
+import { ClockProvider } from "./components/bodyClock/ClockContext";
 import Justifications from "./components/bodyJustification/Index";
 import Settings from "./components/bodySettings/Index";
 import { AuthProvider, RequireAuth, homeFor, useAuth } from "./auth";
@@ -14,14 +15,16 @@ import "./App.css";
 // Layout de las pantallas que llevan barra lateral
 function MainLayout() {
   return (
-    <div className="d-flex">
-      <NavBar />
-      <main className="w-100 main-background">
-        <div className="ctz-page">
-          <Outlet />
-        </div>
-      </main>
-    </div>
+    <ClockProvider>
+      <div className="d-flex">
+        <NavBar />
+        <main className="w-100 main-background">
+          <div className="ctz-page">
+            <Outlet />
+          </div>
+        </main>
+      </div>
+    </ClockProvider>
   );
 }
 

@@ -113,6 +113,7 @@ ipcMain.handle("local:testConnection", async (_e, url) => {
 });
 
 // El PDF se genera siempre en la PC donde se está usando la aplicación.
+// Devuelve la ruta del archivo guardado y su contenido (para la vista previa dentro de la app).
 ipcMain.handle("local:savePdf", async (_e, html, filename) => {
   const safe = String(filename || "planilla.pdf").replace(/[^\w.\- ]+/g, "_");
   fs.mkdirSync(paths().pdfDir, { recursive: true });
@@ -120,12 +121,23 @@ ipcMain.handle("local:savePdf", async (_e, html, filename) => {
   const win = new BrowserWindow({ show: false, webPreferences: { sandbox: true, javascript: false } });
   try {
     await win.loadURL("data:text/html;charset=utf-8," + encodeURIComponent(html));
-    const pdf = await win.webContents.printToPDF({ pageSize: "A4", printBackground: true, preferCSSPageSize: true });
+    // A4 vertical (el @page del HTML también declara 210 x 297 mm). Numeración "1 / 2" al pie.
+    const pdf = await win.webContents.printToPDF({
+      pageSize: "A4",
+      landscape: false,
+      printBackground: true,
+      preferCSSPageSize: true,
+      displayHeaderFooter: true,
+      headerTemplate: "<span></span>",
+      footerTemplate:
+        '<div style="width:100%;font-size:9px;font-family:Arial,sans-serif;color:#444;text-align:center;">' +
+        '<span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+    });
     fs.writeFileSync(out, pdf);
+    return { path: out, data: new Uint8Array(pdf) };
   } finally {
     win.destroy();
   }
-  return out;
 });
 
 ipcMain.handle("local:openPath", async (_e, p) => shell.openPath(p));

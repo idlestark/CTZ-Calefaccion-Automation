@@ -112,3 +112,10 @@ test("db:clear exige PIN y borra registros pero conserva empleados", () => {
   assert.equal(db.prepare("SELECT COUNT(*) n FROM time_report").get().n, 0);
   assert.ok(call("employee:getAll", {}, adminTok).length > 0);
 });
+
+test("copias de seguridad: se puede destildar y volver a tildar (settings:setBackup)", () => {
+  call("settings:setBackup", { enabled: false }, adminTok);
+  assert.equal(call("settings:get", {}, adminTok).backup_enabled, false);
+  call("settings:setBackup", { enabled: true }, adminTok);
+  assert.equal(call("settings:get", {}, adminTok).backup_enabled, true);
+});

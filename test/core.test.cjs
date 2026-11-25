@@ -139,6 +139,14 @@ test("CSV real de muestra (julio 2026): parsea, limpia y procesa sin errores", (
   assert.equal(r.employees.length, 61);
   const html = buildPlanillaHtml(buildSummary(r));
   assert.match(html, /TANDILTA - JULIO 2026/);
-  fs.writeFileSync("/home/claude/work/planilla_julio.html", html);
-  fs.writeFileSync("/home/claude/work/analisis_julio.json", JSON.stringify(r, null, 1));
+});
+
+test("planilla: A4 vertical, encabezado repetible y columnas que suman el ancho útil", () => {
+  const r = base();
+  const html = buildPlanillaHtml(buildSummary(r));
+  assert.match(html, /size: 210mm 297mm/);
+  assert.match(html, /display: table-header-group/);
+  const widths = [...html.matchAll(/<col style="width:(\d+)mm">/g)].map((m) => Number(m[1]));
+  assert.equal(widths.length, 13);
+  assert.equal(widths.reduce((a, b) => a + b, 0), 194); // 210 mm - 2 x 8 mm de margen
 });

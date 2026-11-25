@@ -347,12 +347,14 @@ function Database() {
             type="checkbox"
             className="form-check-input m-0"
             checked={enabled}
-            onChange={(e) =>
+            onChange={(e) => {
+              // Se lee el valor ANTES del await: después React lo restaura y quedaba siempre tildado.
+              const next = e.target.checked;
               wrap(async () => {
-                await call("settings:setBackup", { enabled: e.target.checked });
-                setEnabled(e.target.checked);
-              })
-            }
+                await call("settings:setBackup", { enabled: next });
+                setEnabled(next);
+              });
+            }}
           />
           Guardar una copia de seguridad automáticamente al finalizar un procesamiento del reloj
         </label>

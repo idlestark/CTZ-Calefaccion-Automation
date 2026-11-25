@@ -85,7 +85,7 @@ export default function AlertsStep({ analysis, manual, dismissed, ignored, busy,
       {error && <p className="ctz-error text-center mt-3">{error}</p>}
       {!canContinue && (
         <p className="ctz-muted text-center mt-4 mb-0">
-          {analysis.blocked ? "Dá de alta a los empleados nuevos para poder continuar." : "Resolvé o dá por revisados los registros faltantes para poder continuar."}
+          {analysis.blocked ? "Dá de alta a los empleados nuevos para poder continuar." : "Resolvé o dá por revisados los registros faltantes antes de continuar."}
         </p>
       )}
       <div className="wiz-actions">
@@ -177,7 +177,7 @@ function MissingDialog({
         {pad2id(id)} | {alert.name}
       </h3>
       <p className="ctz-muted mb-2">
-        El reloj no distingue entradas de salidas: se toman en orden (1.ª entrada, 2.ª salida…). Estos días tienen una cantidad impar de marcas. Podés agregar la marca que falta, ignorar una marca de más, o dar el día por revisado (se calcula solo con los pares completos).
+        Hay registros faltantes. Podés completarlos con el horario estándar o darlos por revisado.
       </p>
 
       <div className="d-flex flex-wrap gap-2 mb-2">
@@ -201,6 +201,9 @@ function MissingDialog({
         )}
       </div>
 
+      <p className="ctz-muted small mb-2">
+        "<strong>Dar por revisado</strong>" ignora los días con horarios faltantes y los marca como ausencia.
+      </p>
       <div className="ctz-dialog-body">
         {alert.days.map((d) => (
           <div key={d.date} className="fix-day">

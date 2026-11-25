@@ -39,24 +39,33 @@ function buildPlanillaHtml(summary) {
     })
     .join("\n");
 
+  // A4 vertical (210 x 297 mm). Letra legible: si no entra en una hoja, sigue en la siguiente
+  // y el encabezado (título y nombres de columnas) se repite en cada página.
+  // Anchos de columna en mm; suman 194 mm = 210 mm menos 8 mm de margen a cada lado.
+  const widths = [8, 9, 53, 13, 11, 12, 10, 9, 8, 9, 15, 20, 17];
+  const cols = widths.map((w) => `<col style="width:${w}mm">`).join("");
+
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>${esc(summary.title)}</title>
 <style>
-  @page { size: A4 portrait; margin: 10mm 8mm; }
+  @page { size: 210mm 297mm; margin: 10mm 8mm 15mm 8mm; }
   * { box-sizing: border-box; }
-  body { font-family: Arial, Helvetica, sans-serif; color: #000; margin: 0; background: #fff; }
-  h1 { font-size: 15px; text-align: center; text-decoration: underline; margin: 0 0 6px; letter-spacing: .3px; }
-  table { border-collapse: collapse; width: 100%; font-size: 9.5px; }
-  th, td { border: 1px solid #000; padding: 1.5px 4px; height: 15px; white-space: nowrap; }
-  th { font-weight: 700; font-size: 8.5px; text-align: center; }
-  td.c { text-align: center; } td.r { text-align: right; } td.n { text-align: left; width: 100%; }
-  thead { display: table-header-group; } tr { page-break-inside: avoid; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #000; }
+  table { border-collapse: collapse; width: 194mm; table-layout: fixed; font-size: 12px; }
+  th, td { border: 1px solid #000; padding: 0 4px; height: 6.4mm; line-height: 1.1; white-space: nowrap; overflow: hidden; }
+  th { font-weight: 700; font-size: 10.5px; text-align: center; background: #fff; }
+  th.title { border: 0; height: auto; padding: 0 0 3mm; font-size: 17px; text-decoration: underline; letter-spacing: .3px; background: #fff; }
+  td.c { text-align: center; } td.r { text-align: right; } td.n { text-align: left; white-space: normal; word-break: break-word; }
+  thead { display: table-header-group; } tr { page-break-inside: avoid; break-inside: avoid; }
 </style></head>
 <body>
-<h1>${esc(summary.title)}</h1>
 <table>
-<thead><tr>
-  <th style="width:22px"></th><th style="width:30px"></th><th>NOMBRE Y APELLIDO</th>
+<colgroup>${cols}</colgroup>
+<thead>
+<tr><th class="title" colspan="13">${esc(summary.title)}</th></tr>
+<tr>
+  <th></th><th></th><th>NOMBRE Y APELLIDO</th>
   <th>Hs</th><th>Comp</th><th>Hs.Fer.</th><th>Enf</th><th>ART</th><th>Lic</th><th>Otro</th><th>Total</th><th>Present</th><th>Desc.</th>
 </tr></thead>
 <tbody>

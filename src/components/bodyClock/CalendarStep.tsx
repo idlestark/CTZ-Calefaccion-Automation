@@ -52,7 +52,7 @@ export default function CalendarStep({ parsed, holidays, onToggle, onBack, onNex
           })}
         </div>
       </div>
-      <p className="ctz-muted text-center mt-3 mb-0">Los sábados y domingos ya se consideran no laborales. Marcá feriados u otros días sin actividad.</p>
+      <p className="ctz-muted text-center mt-3 mb-0">Los sábados y domingos ya se consideran no laborales.</p>
       {error && <p className="ctz-error text-center mt-2">{error}</p>}
       <div className="wiz-actions">
         <button className="btn button-transluce" onClick={onBack}>
