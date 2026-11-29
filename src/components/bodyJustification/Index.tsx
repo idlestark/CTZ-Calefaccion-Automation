@@ -106,7 +106,7 @@ function NewDialog({onClose, onSaved}: { onClose: () => void; onSaved: (month: s
     call<Reason[]>("reason:getAll").then(setReasons);
   }, []);
 
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
   const valid = f.employee_id && f.reason_id && f.start_date && f.hours !== "" && Number(f.hours) >= 0 && (!f.end_date || f.end_date >= f.start_date);
 
   const save = async () => {
@@ -143,12 +143,12 @@ function NewDialog({onClose, onSaved}: { onClose: () => void; onSaved: (month: s
             </option>
           ))}
         </select>
-        <div className="row g-2 mb-2">
-          <div className="col-6">
+        <div className="d-flex gap-2 mb-2">
+          <div className="flex-fill" style={{ minWidth: 0 }}>
             <label className="form-label">Desde</label>
             <input type="date" className="form-control" value={f.start_date} onChange={set("start_date")} />
           </div>
-          <div className="col-6">
+          <div className="flex-fill" style={{ minWidth: 0 }}>
             <label className="form-label">Hasta (opcional)</label>
             <input type="date" className="form-control" value={f.end_date} min={f.start_date} onChange={set("end_date")} />
           </div>
@@ -158,7 +158,7 @@ function NewDialog({onClose, onSaved}: { onClose: () => void; onSaved: (month: s
         <input type="number" min="0" step="0.5" className="form-control mb-2" value={f.hours} onChange={set("hours")} />
 
         <label className="form-label">Nota al pie</label>
-        <input className="form-control" maxLength={255} value={f.description} onChange={set("description")} />
+        <textarea className="form-control" rows={4} maxLength={255} value={f.description} onChange={set("description")} />
         {error && <p className="ctz-error mt-2 mb-0">{error}</p>}
       </div>
       <div className="ctz-actions">

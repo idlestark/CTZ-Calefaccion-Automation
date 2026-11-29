@@ -39,11 +39,13 @@ function CardEmployee({ employee, onSave, onDelete }: Props) {
 
   return (
     <div className="col">
-      <div className="card border-0 rounded-3">
+      <div className="card border-0 rounded-3 h-100">
         <form className="card-body d-flex flex-column justify-content-between rounded-3" onSubmit={handleSubmit}>
-          <div className="d-flex flex-wrap mb-3 employee-header">
-            <span className="ctz-muted h2">{employee.id}</span>
-            <div className="ms-3 flex-grow-1">
+          <div className="d-flex flex-nowrap align-items-center mb-3 employee-header">
+            <span className="ctz-muted h2 mb-0 text-center flex-shrink-0" style={{ minWidth: "4.2ch" }}>
+              {employee.id}
+            </span>
+            <div className="ms-3 flex-grow-1" style={{ minWidth: 0 }}>
               {isEditing ? (
                   <>
                     <input name="name" type="text" className="form-control input-dark mb-2" value={draft.name}
@@ -53,7 +55,19 @@ function CardEmployee({ employee, onSave, onDelete }: Props) {
                   </>
               ) : (
                   <>
-                    <h4 className="card-title">{employee.name}</h4>
+                    <h4
+                      className="card-title"
+                      title={employee.name}
+                      style={{
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        // los nombres largos se achican un poco; si igual no entran, se cortan con "…"
+                        fontSize: employee.name.length > 30 ? "1rem" : employee.name.length > 22 ? "1.15rem" : undefined,
+                      }}
+                    >
+                      {employee.name}
+                    </h4>
                     <h5 className="card-text small">DNI {dniFmt(employee.dni)}</h5>
                   </>
               )}

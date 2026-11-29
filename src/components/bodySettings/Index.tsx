@@ -21,9 +21,9 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div style={{ maxWidth: 980, margin: "0 auto" }}>
+    <div className="settings-page" style={{ width: "100%", maxWidth: 980, margin: "0 auto" }}>
       <h1 className="ctz-title">Ajustes</h1>
-      <div className="d-flex gap-2 mb-4 flex-wrap">
+      <div className="d-flex gap-2 mb-4 flex-wrap justify-content-center">
         {tabs
           .filter((t) => !t.admin || admin)
           .map((t) => (

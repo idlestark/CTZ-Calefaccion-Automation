@@ -106,7 +106,13 @@
     display: flex;
     justify-content: center;
     gap: 24px;
-    margin-top: 34px;
+    margin-top: 24px;
+    /* Siempre visible abajo de la pantalla, aunque la lista sea larga */
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    padding: 18px 0 20px;
+    background: linear-gradient(to top, var(--c-bg-to) 72%, transparent);
 }
 
 .wiz-actions .btn {
